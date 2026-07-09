@@ -1,1 +1,1 @@
-# One-UI-8-for-S6-Lite-Wifi-2020
+# OneUI8-for-PM610
