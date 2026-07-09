@@ -1,1 +1,1 @@
-# OneUI8-for-PM610
+# OneUI8-for-P610
