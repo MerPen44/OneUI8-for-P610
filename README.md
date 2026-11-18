@@ -6,7 +6,7 @@
 Port One UI 8 (A51 X-ROM) to the Samsung Galaxy Tab S6 Lite 2020 (SM-P610) using Opencode and Claude or AI Studio as the teller or fixing minor issues
 
 ## Estimated progress
-[======80%===--]
+[======95%====-]
 
 ## Device
 - Samsung Galaxy Tab S6 Lite 2020
