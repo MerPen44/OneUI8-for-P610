@@ -1,0 +1,69 @@
+GalaxyPort SM-P610 (gta4xlwifi) kernel source - LineageOS based
+================================================================
+
+KERNEL IN USE ON DEVICE
+-----------------------
+uname -r: 4.14.356-openela-rc1-g8d1f7a68b0d0
+Android: 16 (Beta6 system, XROM-based GalaxyPort)
+Boot image md5: 31ab8d660ac684d6dcae5923be2b2a93 (boot_los_kernelswap.img)
+
+SOURCE TREE IN THIS ARCHIVE
+---------------------------
+Directory: lineage_kernel/
+Upstream:  https://github.com/LineageOS/android_kernel_samsung_gta4xl
+Branch:    lineage-23.2
+Commit:    8d1f7a68b0d0 ("dma-buf: fix missing dmabuf_trace_free call")
+           full kernel version string of the official binary:
+           4.14.356-openela-rc1-g8d1f7a68b0d0
+License:   GPL-2.0 (see lineage_kernel/COPYING)
+
+MODIFICATIONS MADE
+------------------
+NONE to the kernel C source. `git status` in lineage_kernel/ is clean
+and `git diff HEAD` is empty - this is the unmodified upstream tree
+at the commit above.
+
+The only "modification" is at the boot-image level. The flashed boot
+image (boot_los_kernelswap.img, md5 31ab8d660ac684d6dcae5923be2b2a93)
+was assembled with magiskboot as follows:
+
+  * Base image:   GalaxyPort Beta6 boot.img (LongPlus kernel image,
+                  md5 e710031c2fac09f96a33a5dc3c75bd4f)
+  * Kept from base, byte-identical (verified by md5):
+      - ramdisk.cpio   c30c6b5a49361ca3490f774c282bac98
+      - dtb            644698771864167c4a1eeb3b21a1d290
+      - kernel_dtb     010790d01af69bb84839fe837a859c19
+      - boot header NAME (SRPSL20A007KU) and CMDLINE:
+        androidboot.selinux=permissive androidboot.selinux=permissive
+        loop.max_part=7 nowatchdog s3c2410_wdt.soft_noboot=1
+  * Replaced kernel only:
+      - kernel Image from the official LineageOS gta4xlwifi boot.img
+        (lineage-23.2-20261128-nightly), md5
+        6e65879a3555115e92b52325b31b5aff, size 37771296 bytes.
+        The kernel inside the flashed image is byte-identical to it.
+
+  * Repacked with magiskboot (boot header v2, page size 2048).
+
+WHY
+---
+The previously tried mlm-games kernel (4.14.355-SN-1.7.0-LB) failed to
+boot this Android 16 userspace: init rebooted with
+"bpfloader-failed" after "eBPF verifier checks failed" (its 4.14.355
+tree lacks BPF verifier backports). The LineageOS 4.14.356-openela
+kernel boots the Beta6 system successfully (sys.boot_completed=1).
+
+BUILD (upstream, unmodified)
+----------------------------
+This tree is the standard LineageOS exynos9611 kernel; see
+lineage_kernel/AndroidKernel.mk and build.config.* for the upstream
+build configuration. No local patches were applied to build the
+kernel binary in use - it is the official LineageOS build artifact.
+To reproduce a binary from this source, use the normal LineageOS
+kernel build for gta4xlwifi (branch lineage-23.2, commit 8d1f7a68b0d0).
+
+FILES
+-----
+galaxyport_kernel_los_src_with_notes.tar.gz - this archive
+  lineage_kernel/                 full source tree (with .git)
+  GALAXYPORT_MODIFICATIONS.txt    this file
+boot_los_kernelswap.img           the flashed boot image (separate file in gp5/)
