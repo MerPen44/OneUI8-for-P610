@@ -128,6 +128,8 @@ struct sdfat_mount_options {
 	unsigned char discard;      /* flag on if -o dicard specified and device support discard() */
 	unsigned char fs_type;      /* fs_type that user specified */
 	unsigned short adj_req;     /* support aligned mpage write */
+	int time_offset;            /* time offset in minutes east of UTC (from vold) */
+	unsigned char time_offset_set; /* set when time_offset= mount option is given */
 };
 
 #define SDFAT_HASH_BITS    8

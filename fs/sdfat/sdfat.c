@@ -4766,6 +4766,7 @@ enum {
 	Opt_discard,
 	Opt_fs,
 	Opt_adj_req,
+	Opt_time_offset,
 };
 
 static const match_table_t sdfat_tokens = {
@@ -4794,6 +4795,7 @@ static const match_table_t sdfat_tokens = {
 	{Opt_discard, "discard"},
 	{Opt_fs, "fs=%s"},
 	{Opt_adj_req, "adj_req"},
+	{Opt_time_offset, "time_offset=%d"},
 	{Opt_err, NULL}
 };
 
@@ -4815,6 +4817,8 @@ static int parse_options(struct super_block *sb, char *options, int silent,
 	opts->utf8 = 0;
 	opts->adj_hidsect = 0;
 	opts->tz_utc = 0;
+	opts->time_offset = 0;
+	opts->time_offset_set = 0;
 	opts->improved_allocation = 0;
 	opts->amap_opt.pack_ratio = 0;	// Default packing
 	opts->amap_opt.sect_per_au = 0;
@@ -4952,6 +4956,15 @@ static int parse_options(struct super_block *sb, char *options, int silent,
 					"only allow auto, exfat, vfat");
 				return -EINVAL;
 			}
+			break;
+		case Opt_time_offset:
+			if (match_int(&args[0], &option))
+				return 0;
+			opts->time_offset = option;
+			opts->time_offset_set = 1;
+			sdfat_log_msg(sb, KERN_INFO,
+				"set time offset by option    : %d",
+				option);
 			break;
 		case Opt_adj_req:
 #ifdef CONFIG_SDFAT_ALIGNED_MPAGE_WRITE
